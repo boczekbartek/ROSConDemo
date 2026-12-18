@@ -65,7 +65,7 @@ The following steps assume a common base folder `$DEMO_BASE` (absolute path) in 
 export DEMO_BASE=    # set the path to your selected workdir
 ```
 
-You also need [ROS 2](https://docs.ros.org/en/jazzy/Installation.html) installed and sourced:
+You also need [ROS 2](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) installed and sourced:
 - for ROS 2 Jazzy: `source /opt/ros/jazzy/setup.bash`
 - you can also add this to your `.profile` or `.bashrc`
 - verify with `echo $ROS_DISTRO` — you should see `jazzy`
