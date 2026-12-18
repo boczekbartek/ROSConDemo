@@ -20,6 +20,40 @@ Please make sure to carefully follow the [installation guide](../README.md) befo
 - sourcing ROS 2
 - installing and setting CycloneDDS as a default RMW implementation
 
+```bash
+source /opt/ros/jazzy/setup.bash
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export DEMO_BASE=$HOME
+```
+
+### CycloneDDS participant limit
+
+The multi-robot scenarios start many ROS 2 processes on one host (about 16 per robot). CycloneDDS limits the number of participants per host, and with the default limit the navigation stacks of the later robots fail to start or cannot discover each other. Raise the limit with a CycloneDDS configuration file:
+
+```bash
+mkdir -p ~/.ros
+cat > ~/.ros/cyclonedds.xml <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Raise Cyclone's per-host participant limit.
+     Multi-robot Nav2 (ROSConDemo kraken_nav) runs ~16+ processes per robot. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <Discovery>
+      <MaxAutoParticipantIndex>200</MaxAutoParticipantIndex>
+    </Discovery>
+  </Domain>
+</CycloneDDS>
+XML
+```
+
+and point CycloneDDS to it in every terminal, including the one running the simulation:
+
+```bash
+export CYCLONEDDS_URI=file://$HOME/.ros/cyclonedds.xml
+```
+
+All terminals (simulation, navigation stacks, orchestration, service calls) must use the same `RMW_IMPLEMENTATION`, `CYCLONEDDS_URI` and `ROS_DOMAIN_ID`.
+
 ### Packages
 
 On top of dependencies for the [agricultural demo project](https://github.com/o3de/ROSConDemo), you will also need additional ROS2 packages.
@@ -39,10 +73,10 @@ On top of dependencies for the [agricultural demo project](https://github.com/o3
 The o3de_kraken_orchestration package uses the [python-statemachine](https://pypi.org/project/python-statemachine/) library.\
 You can install it by running the following command
 ```bash
-pip install python-statemachine
+pip install --user --break-system-packages python-statemachine
 ```
 
-**Note:** Make sure you have the pip Python package manager installed.
+**Note:** Make sure you have the pip Python package manager installed (`sudo apt install python3-pip`). On Ubuntu 24.04 a plain `pip install` fails with `error: externally-managed-environment`, hence `--user --break-system-packages`: the package goes to your user site-packages, where the ROS 2 nodes can import it.
 
 ## Installation ##
 
@@ -60,12 +94,19 @@ colcon build --symlink-install
 ## Usage scenario
 
 ## Base step (for every scenario)
-Make sure that you have Apple Kraken ROS 2 workspace sourced:
+Make sure that you have Apple Kraken ROS 2 workspace sourced, in every terminal:
 
 ```bash
-cd $DEMO_BASE/ROSConDemo/
-source ./kraken_nav/install/setup.bash
+source /opt/ros/jazzy/setup.bash
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export CYCLONEDDS_URI=file://$HOME/.ros/cyclonedds.xml
+source $DEMO_BASE/ROSConDemo/kraken_nav/install/setup.bash
 ```
+
+## Between scenarios
+Each scenario starts from an empty scene. Before starting another scenario:
+1. stop all running commands (Ctrl-C in every terminal with `ros2 launch` or `ros2 run`),
+2. restart the simulation binary (`ROSConDemo.GameLauncher`), so that no robots spawned by the previous scenario are left in the scene.
 
 ### Single robot teleoperation with joystick
 
@@ -97,7 +138,9 @@ ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity '{name: 'apple_krake
 ```
 
 3. You should be able to send a goal to the robot. 
-Make sure that you use only the first `2D Goal Pose`
+Make sure that you use only the first `2D Goal Pose`. Press, drag and release to draw an arrow: its start is the goal position and its direction is the robot heading at the goal.
+   - Once the robot is moving, you can overwrite the current goal by using the `2D Goal Pose` tool again.
+   - If the navigation gets stuck and you see `Goal Failed` after setting a new goal, focus the simulation window and drive the robot manually with the arrow keys, then set the goal again.
 
 ### Multiple robots navigation
 
@@ -115,6 +158,8 @@ ros2 launch o3de_kraken_nav navigation_multi.launch.py namespace:=apple_kraken_r
 ros2 launch o3de_kraken_nav navigation_multi.launch.py namespace:=apple_kraken_shiny_4 rviz:=False
 ```
 
+> **Note:** Until the robots are spawned in step 3, the navigation stacks print errors (missing transforms, no sensor data). This is expected: after step 3 the errors disappear from the navigation stack logs.
+
 3. Spawn multiple robots
 ```bash
 ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity '{name: 'apple_kraken_rusty', xml: 'line1'}' &&
@@ -124,6 +169,9 @@ ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity '{name: 'apple_krake
 ```
 
 4. You should be able to send goals to multiple robots.
+
+<!-- TODO: add the multi-robot navigation screenshot (Screenshot from 2026-12-17 12-21-09.png, taken on robo-pc-126) as static/screenshots/kraken_nav_multi_robot.png -->
+![Four Apple Krakens navigating in RViz2](../static/screenshots/kraken_nav_multi_robot.png)
 
 ### Multiple robots with Kraken stack 
 
