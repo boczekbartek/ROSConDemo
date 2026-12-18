@@ -170,8 +170,8 @@ ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity '{name: 'apple_krake
 
 4. You should be able to send goals to multiple robots.
 
-<!-- TODO: add the multi-robot navigation screenshot (Screenshot from 2026-12-17 12-21-09.png, taken on robo-pc-126) as static/screenshots/kraken_nav_multi_robot.png -->
-![Four Apple Krakens navigating in RViz2](../static/screenshots/kraken_nav_multi_robot.png)
+<img src="../static/screenshots/kraken_nav_multi_robot.png" width="640" alt="Four Apple Krakens in the orchard, with the status of each robot in the top right corner">
+
 
 ### Multiple robots with Kraken stack 
 
