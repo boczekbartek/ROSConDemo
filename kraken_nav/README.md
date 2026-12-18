@@ -23,7 +23,7 @@ Please make sure to carefully follow the [installation guide](../README.md) befo
 ```bash
 source /opt/ros/jazzy/setup.bash
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export DEMO_BASE=$HOME
+export DEMO_BASE=    # set the path to your selected workdir
 ```
 
 ### CycloneDDS participant limit

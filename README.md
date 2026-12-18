@@ -59,10 +59,10 @@ If you wish to run this demo in a _Docker environment_, please use the [instruct
 
 ## Setup Instructions
 
-The following steps assume a common base folder `$DEMO_BASE` (absolute path) in which this repository is cloned. Set it in every terminal you use, for example to your home folder:
+The following steps assume a common base folder `$DEMO_BASE` (absolute path) in which this repository is cloned. Set it in every terminal you use:
 
 ```shell
-export DEMO_BASE=$HOME
+export DEMO_BASE=    # set the path to your selected workdir
 ```
 
 You also need [ROS 2](https://docs.ros.org/en/jazzy/Installation.html) installed and sourced:
@@ -117,7 +117,7 @@ Configure the local environment. Do it in every terminal you use.
 ```shell
 source /opt/ros/jazzy/setup.bash
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export DEMO_BASE=$HOME
+export DEMO_BASE=    # set the path to your selected workdir
 ```
 
 You might want to add it to your `~/.bashrc` or equivalent file.
