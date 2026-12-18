@@ -83,7 +83,10 @@ local_costmap:
       rolling_window: true
       resolution: 0.1
       plugins: ["obstacle_layer", "inflation_layer"]
-      footprint: "[ [2.5, 0.4], [2.5, -0.4], [-0.5, -0.4], [-0.5, 0.4] ]"
+      # Chassis (x -0.5..2.6, y +-0.45) plus the apple picker, which rests on the right side
+      # (Rest frame at y=-1.26, see Project/Assets/applekraken_urdf/apple_kraken.xacro).
+      # Without it the planner keeps only the chassis clear and the picker hits the trees.
+      footprint: "[ [2.6, 0.45], [2.6, -0.45], [1.8, -0.45], [1.8, -1.4], [-0.5, -1.4], [-0.5, 0.45] ]"
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 20.0
@@ -122,7 +125,10 @@ global_costmap:
       global_frame: map
       robot_base_frame: base_link
       use_sim_time: True
-      footprint: "[ [2.5, 0.4], [2.5, -0.4], [-0.5, -0.4], [-0.5, 0.4] ]"
+      # Chassis (x -0.5..2.6, y +-0.45) plus the apple picker, which rests on the right side
+      # (Rest frame at y=-1.26, see Project/Assets/applekraken_urdf/apple_kraken.xacro).
+      # Without it the planner keeps only the chassis clear and the picker hits the trees.
+      footprint: "[ [2.6, 0.45], [2.6, -0.45], [1.8, -0.45], [1.8, -1.4], [-0.5, -1.4], [-0.5, 0.45] ]"
       resolution: 0.2
       rolling_window: true
       track_unknown_space: true
