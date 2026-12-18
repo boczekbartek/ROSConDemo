@@ -172,7 +172,6 @@ ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity '{name: 'apple_krake
 
 <img src="../static/screenshots/kraken_nav_multi_robot.png" width="640" alt="Four Apple Krakens in the orchard, with the status of each robot in the top right corner">
 
-
 ### Multiple robots with Kraken stack 
 
 In this scenario on top of four navigation stacks, the orchestrator nodes are executed.

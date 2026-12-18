@@ -110,8 +110,6 @@ sudo apt install git-lfs \
   ros-${ROS_DISTRO}-rmw-cyclonedds-cpp ros-${ROS_DISTRO}-cyclonedds
 ```
 
-> **Note:** The ROS2 Gem needs `control_msgs` and `ackermann_msgs` to build, and `gazebo_msgs` for the robot Spawner used in this demo. Without them the build in step 5 fails.
-
 ### 4. Required environment settings
 
 Configure the local environment. Do it in every terminal you use.
